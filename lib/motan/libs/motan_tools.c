@@ -21,6 +21,11 @@ int get_local_ip(char *ifname, char *ip)
     struct ifreq ifr;
 
     inet_sock = socket(AF_INET, SOCK_DGRAM, 0);
+    if (inet_sock < 0)
+    {
+        perror("create socket");
+        return -1;
+    }
 
     memset(ifr.ifr_name, 0, sizeof(ifr.ifr_name));
     memcpy(ifr.ifr_name, ifname, strlen(ifname));
@@ -28,6 +33,7 @@ int get_local_ip(char *ifname, char *ip)
     if (0 != ioctl(inet_sock, SIOCGIFADDR, &ifr))
     {
         perror("ioctl error");
+        close(inet_sock);
         return -1;
     }
     temp = inet_ntoa(((struct sockaddr_in *)&(ifr.ifr_addr))->sin_addr);
