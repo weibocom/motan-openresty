@@ -103,8 +103,8 @@ end
 
 function _M.write_byte(self, c)
     if not type(c) == "number" then
-        ngx.log(ngx.ERR, "write_byte paramete err, it's not a number.\n")
-        error("write_byte paramete err, it's not a number.\n")
+        ngx.log(ngx.ERR, "write_byte parameter err, it's not a number.\n")
+        error("write_byte parameter err, it's not a number.\n")
     end
 
     table.insert(self.byte_arr_buf, self.wpos, c)
@@ -114,8 +114,8 @@ end
 function _M.write(self, bytes)
     local is_byte_arr = check_byte_arr(bytes)
     if not is_byte_arr then
-        ngx.log(ngx.ERR, "write paramete err, it's not a byte array.\n")
-        error("write paramete err, it's not a byte array.\n")
+        ngx.log(ngx.ERR, "write parameter err, it's not a byte array.\n")
+        error("write parameter err, it's not a byte array.\n")
     end
     local l = #bytes
 
@@ -132,8 +132,8 @@ end
 -- for length
 function _M.insert_uint(self, u)
     if not type(u) == "number" then
-        ngx.log(ngx.ERR, "write_uint paramete err, it's not a number.\n")
-        error("write_uint paramete err, it's not a number.\n")
+        ngx.log(ngx.ERR, "write_uint parameter err, it's not a number.\n")
+        error("write_uint parameter err, it's not a number.\n")
     end
 
     local num_byte_str = self.numbertobytes(u, 4)
@@ -153,8 +153,8 @@ end
 local write_uint
 write_uint = function(self, u, width)
     if not type(u) == "number" then
-        ngx.log(ngx.ERR, "write_uint paramete err, it's not a number.\n")
-        error("write_uint paramete err, it's not a number.\n")
+        ngx.log(ngx.ERR, "write_uint parameter err, it's not a number.\n")
+        error("write_uint parameter err, it's not a number.\n")
     end
 
     local num_byte_str = self.numbertobytes(u, width)

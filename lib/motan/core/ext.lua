@@ -116,7 +116,7 @@ function _M.get_endpoint(self, url)
     if new_endpoint ~= nil then
         return new_endpoint(url)
     end
-    ngx.log(ngx.ERR, "Didn't have a endpoint: " .. key)
+    ngx.log(ngx.ERR, "Didn't have an endpoint: " .. key)
 end
 
 --+-------------------------------------------------------------------+--
@@ -130,7 +130,7 @@ function _M.get_provider(self, url)
     if new_provider ~= nil then
         return new_provider(url)
     end
-    ngx.log(ngx.ERR, "Didn't have a endpoint: " .. key)
+    ngx.log(ngx.ERR, "Didn't have a provider: " .. key)
 end
 
 --+-------------------------------------------------------------------+--
